@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css?family=Tajawal:700,400&display=swap');
+
+body {
+  font-family: 'Tajawal', Arial, sans-serif;
+  background: linear-gradient(120deg, #8f5aff 0%, #62e6fc 100%);
+  margin: 0;
+  direction: rtl;
+  color: #222;
+  min-height: 100vh;
+}
+
+/* الهيدر وشعار المتجر */
+.main-header {
+  background: linear-gradient(90deg,#8f5aff 0%, #62e6fc 100%);
+  color: #fff;
+  padding: 20px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 14px rgba(44, 44, 44, 0.09);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.logo img {
+  width: 54px;
+  height: 54px;
+}
+
+/* قائمة التنقل */
+nav a {
+  color: #fff;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+  position: relative;
+  transition: color 0.2s;
+  font-size: 1.08rem;
+}
+
+nav a::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 3px;
+  background: #fd5cdd;
+  transition: width 0.25s;
+  position: absolute;
+  bottom: -4px;
+  right: 0;
+  border-radius: 2px;
+}
+
+nav a:hover {
+  color: #fd5cdd;
+}
+
+nav a:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* بنر إلكترونيات */
+.electronics-banner {
+  background: linear-gradient(120deg, #8f5aff 60%, #fd5cdd 100%), url("images/banner-electronics.jpg") center/cover no-repeat;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 25px;
+  border-radius: 0 0 30px 30px;
+  box-shadow: 0 2px 24px rgba(44,44,44,0.12);
+  overflow: hidden;
+  animation: fadeInDown 1s;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-40px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+.electronics-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(143,90,255, 0.19);
+  border-radius: 0 0 30px 30px;
+}
+
+.banner-content {
+  position: relative;
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+}
+
+.banner-content h1 {
+  font-size: 2.7rem;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 16px rgba(44,44,44,0.15);
+  color: #fff;
+  animation: fadeInUp 1.1s;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+.banner-content p {
+  font-size: 1.3rem;
+  margin-bottom: 18px;
+  text-shadow: 0 1px 10px rgba(44,44,44,0.12);
+  color: #ffffff;
+  animation: fadeInUp 1.3s;
+}
+
+.banner-content .hero-btn {
+  background: linear-gradient(90deg, #fd5cdd 0%, #8f5aff 100%);
+  color: #fff;
+  padding: 13px 38px;
+  font-size: 1.2rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 4px 16px rgba(44,44,44,0.09);
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+  border: none;
+  cursor: pointer;
+  animation: fadeInUp 1.5s;
+}
+
+.banner-content .hero-btn:hover {
+  background: linear-gradient(90deg, #8f5aff 0%, #fd5cdd 100%);
+  color: #fff;
+  transform: scale(1.07);
+}
+
+/* المنتجات */
+.products {
+  padding: 30px 0;
+  background: none;
+}
+
+.products h2 {
+  text-align: center;
+  color: #8f5aff;
+  margin-bottom: 30px;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  animation: fadeInUp 1.7s;
+}
+
+.product-list {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.product-card {
+  background: linear-gradient(135deg, #fff 80%, #f9e8ff 100%);
+  border: 2px solid #fd5cdd55;
+  width: 250px;
+  padding: 16px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(143,90,255,0.13);
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.25s;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 2s;
+}
+
+.product-card:hover {
+  transform: translateY(-8px) scale(1.07);
+  box-shadow: 0 8px 32px rgba(143,90,255,0.19);
+  border-color: #8f5aff;
+}
+
+.product-card img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 13px;
+  box-shadow: 0 2px 12px rgba(143,90,255,0.10);
+  transition: transform 0.2s;
+}
+
+.product-card:hover img {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+.product-card h3 {
+  color: #8f5aff;
+  font-size: 1.1rem;
+  margin-bottom: 7px;
+}
+
+.product-card .price {
+  color: #fd5cdd;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.details-btn, .add-cart {
+  display: inline-block;
+  margin: 7px 5px;
+  padding: 8px 18px;
+  background: linear-gradient(90deg, #fd5cdd 0%, #8f5aff 100%);
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.18s, transform 0.18s;
+  box-shadow: 0 2px 8px rgba(143,90,255,0.08);
+}
+
+.add-cart {
+  background: linear-gradient(90deg, #8f5aff 0%, #fd5cdd 100%);
+}
+
+.details-btn:hover, .add-cart:hover {
+  background: linear-gradient(90deg, #fd5cdd 0%, #8f5aff 100%);
+  color: #fff;
+  transform: scale(1.10);
+}
+
+/* الفوتر */
+footer {
+  background: linear-gradient(90deg, #8f5aff 0%, #fd5cdd 100%);
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  margin-top: 40px;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  border-radius: 20px 20px 0 0;
+}
